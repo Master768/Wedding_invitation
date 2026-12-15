@@ -1472,13 +1472,30 @@ html.static-journey .chapter-nav {
     margin-top: 22px;
     display: grid;
     gap: 16px;
-    text-align: left;
+    text-align: center;
 }
 
 .film-events p {
     font: 20px/1.35 var(--serif);
     color: #fff7e8;
     text-shadow: 0 1px 10px #000;
+}
+
+.film-events a {
+    pointer-events: auto;
+    text-decoration: underline;
+    text-decoration-color: rgba(242, 214, 165, 0.7);
+    text-underline-offset: 4px;
+}
+
+.venue-map-link {
+    text-decoration: underline;
+    text-decoration-color: rgba(117, 101, 75, 0.55);
+    text-underline-offset: 3px;
+}
+
+.venue-map-link:hover {
+    color: #75654b;
 }
 
 .film-events span {

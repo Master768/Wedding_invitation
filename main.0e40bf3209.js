@@ -423,7 +423,17 @@ events.forEach((event, i) => {
     const details = document.createElement("div");
     details.className = "event-details";
     const venue = document.createElement("p");
-    venue.textContent = event.venue;
+    if (event.mapUrl) {
+        const mapLink = document.createElement("a");
+        mapLink.href = event.mapUrl;
+        mapLink.target = "_blank";
+        mapLink.rel = "noopener noreferrer";
+        mapLink.className = "venue-map-link";
+        mapLink.textContent = `${event.venue} ↗`;
+        venue.append(mapLink);
+    } else {
+        venue.textContent = event.venue;
+    }
     const note = document.createElement("span");
     note.textContent = event.note;
     details.append(venue, note);
@@ -488,8 +498,6 @@ window.addEventListener("pagehide", (event) => {
     if (!event.persisted) URL.revokeObjectURL(calendarURL);
 });
 
-// Honest local RSVP preview. Native dialog supplies focus containment and Escape.
-const dialog = $("#rsvp-dialog");
 const detailsDialog = $("#wedding-details");
 document.querySelectorAll('a[href="#celebrations"]').forEach((link) =>
     link.addEventListener("click", (event) => {
@@ -501,70 +509,16 @@ document.querySelectorAll('a[href="#celebrations"]').forEach((link) =>
 );
 $("#close-details").addEventListener("click", () => detailsDialog.close());
 detailsDialog.addEventListener("close", () => {
-    if (!dialog.open) document.body.style.overflow = "";
-});
-const form = $("#rsvp-form");
-const storageKey = "surendran-keerthana-rsvp-preview-v1";
-
-function syncGuestField() {
-    const attending = form.elements.attendance.value === "yes";
-    $("#guest-field").hidden = !attending;
-    form.elements.guests.disabled = !attending;
-}
-document.querySelectorAll("#open-rsvp, [data-open-rsvp]").forEach((button) =>
-    button.addEventListener("click", () => {
-        stopPlayback();
-        if (detailsDialog.open) detailsDialog.close();
-        try {
-            const saved = JSON.parse(localStorage.getItem(storageKey));
-            if (saved)
-                for (const name of ["name", "attendance", "guests", "message"]) {
-                    if (typeof saved[name] === "string")
-                        form.elements[name].value = saved[name];
-                }
-        } catch {
-            /* Storage may be unavailable; the form still works for this session. */
-        }
-        syncGuestField();
-        $("#rsvp-status").textContent = "";
-        dialog.showModal();
-        document.body.style.overflow = "hidden";
-    }),
-);
-$("#close-rsvp").addEventListener("click", () => dialog.close());
-dialog.addEventListener("close", () => {
     document.body.style.overflow = "";
 });
-dialog.addEventListener("click", (event) => {
-    if (event.target !== dialog) return;
-    const rect = dialog.getBoundingClientRect();
+detailsDialog.addEventListener("click", (event) => {
+    if (event.target !== detailsDialog) return;
+    const rect = detailsDialog.getBoundingClientRect();
     if (
         event.clientX < rect.left ||
         event.clientX > rect.right ||
         event.clientY < rect.top ||
         event.clientY > rect.bottom
     )
-        dialog.close();
+        detailsDialog.close();
 });
-form.elements.attendance.addEventListener("change", syncGuestField);
-form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const values = Object.fromEntries(new FormData(form));
-    values.name = values.name.trim();
-    if (!values.name) {
-        form.elements.name.setCustomValidity("Please enter your name.");
-        form.elements.name.reportValidity();
-        return;
-    }
-    try {
-        localStorage.setItem(storageKey, JSON.stringify(values));
-        $("#rsvp-status").textContent =
-            `Thank you, ${values.name}. Your preview reply is saved on this device. Nothing has been sent to the couple.`;
-    } catch {
-        $("#rsvp-status").textContent =
-            "Your browser couldn’t save this preview. Nothing has been sent to the couple.";
-    }
-});
-form.elements.name.addEventListener("input", () =>
-    form.elements.name.setCustomValidity(""),
-);
