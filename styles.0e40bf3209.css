@@ -1410,13 +1410,15 @@ html.static-journey .chapter-nav {
 
 .hero-date {
     margin-top: 24px;
-    font-size: 10px;
+    font-size: 13px;
+    letter-spacing: .12em;
     text-shadow: 0 1px 8px #000;
 }
 
 .hero-date span {
     color: #fff1da;
-    font-size: 9px;
+    font-size: 11px;
+    margin-top: 4px;
 }
 
 .chapter-copy[data-start='0'] {
@@ -1467,24 +1469,24 @@ html.static-journey .chapter-nav {
 }
 
 .film-events {
-    margin-top: 20px;
+    margin-top: 22px;
     display: grid;
-    gap: 12px;
+    gap: 16px;
     text-align: left;
 }
 
 .film-events p {
-    font: 18px var(--serif);
+    font: 20px/1.35 var(--serif);
     color: #fff7e8;
     text-shadow: 0 1px 10px #000;
 }
 
 .film-events span {
-    display: inline-block;
-    width: 150px;
-    color: #e7cfaa;
-    font: 9px var(--sans);
-    letter-spacing: .06em;
+    display: block;
+    margin-bottom: 3px;
+    color: #f2d6a5;
+    font: 600 12px/1.4 var(--sans);
+    letter-spacing: .08em;
     text-transform: uppercase;
 }
 
@@ -1565,11 +1567,10 @@ html.static-journey .chapter-nav {
         max-width: 30em;
     }
     .film-events p {
-        font-size: 16px;
+        font-size: 18px;
     }
     .film-events span {
-        width: 126px;
-        font-size: 8px;
+        font-size: 11.5px;
     }
     .media-status {
         position: absolute;
